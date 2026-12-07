@@ -12,7 +12,6 @@ import {
   ShieldCheck,
   Sparkles,
   Target,
-  User,
   Wrench,
 } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
@@ -414,17 +413,13 @@ export function LeadershipTeamPage() {
       <section className="py-14 lg:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white dark:bg-[#263244] border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
-            {/* Portrait Placeholder */}
-            <div className="md:col-span-5 bg-slate-50/70 dark:from-[#1F2937] dark:to-[#111827] dark:bg-gradient-to-br min-h-[280px] flex flex-col items-center justify-center p-8 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700">
-              <div className="w-24 h-24 rounded-full bg-white dark:bg-[#263244] border border-slate-200 dark:border-slate-600 flex items-center justify-center mb-4">
-                <User className="w-10 h-10 text-[#217B3F] dark:text-[#63A838]" aria-hidden="true" />
-              </div>
-              <p className="text-xs font-semibold text-[#64748B] dark:text-[#CBD5E1] text-center">
-                Executive Portrait Placeholder
-              </p>
-              <p className="text-[11px] text-[#64748B] dark:text-slate-400 text-center mt-1">
-                Verified photograph to be updated
-              </p>
+            {/* Executive Portrait */}
+            <div className="md:col-span-5 bg-slate-100 dark:bg-[#1F2937] aspect-[3/4] md:aspect-auto md:min-h-[380px] border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 overflow-hidden">
+              <SmartImage
+                src={GENERATED_ASSETS.founderPortrait}
+                alt={`${BRAND_CONFIG.founder.name} - Founder, CMD & CEO of ${BRAND_CONFIG.brandName}`}
+                className="w-full h-full object-cover object-top"
+              />
             </div>
 
             {/* Verified Details Only */}

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { SOLAR_SOLUTIONS } from '../../data/siteContent';
 import { SectionHeading } from '../../components/ui/SectionHeading';
 import { SmartImage } from '../../components/ui/SmartImage';
@@ -40,29 +40,9 @@ export function SolarSolutionsSection() {
                   <h3 className="text-xl font-bold text-[#164059] dark:text-[#F9FAFB] mb-2.5">
                     {sol.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#64748B] dark:text-[#CBD5E1] mb-4">
+                  <p className="text-sm leading-relaxed text-[#64748B] dark:text-[#CBD5E1] mb-5">
                     {sol.intro}
                   </p>
-
-                  <div className="mb-5">
-                    <p className="text-xs font-semibold text-[#217B3F] dark:text-[#63A838] mb-2">
-                      Key Benefits
-                    </p>
-                    <ul className="space-y-1.5">
-                      {sol.benefits.slice(0, 3).map((benefit) => (
-                        <li
-                          key={benefit}
-                          className="flex items-start gap-2 text-sm text-[#164059] dark:text-slate-200"
-                        >
-                          <Check
-                            className="w-4 h-4 text-[#217B3F] dark:text-[#63A838] shrink-0 mt-0.5"
-                            aria-hidden="true"
-                          />
-                          <span>{benefit}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
 
                   <div className="pt-4 mt-auto border-t border-slate-100 dark:border-slate-700/70 space-y-3">
                     <p className="text-xs text-[#64748B] dark:text-[#CBD5E1]">

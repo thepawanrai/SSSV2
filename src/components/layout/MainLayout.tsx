@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { FloatingActions } from '../ui/FloatingActions';
@@ -13,17 +13,24 @@ import { useConsultation } from '../../contexts/ConsultationContext';
 
 export function MainLayout({ children }: { children?: React.ReactNode }) {
   const { isOpen, defaultSegment, closeConsultation } = useConsultation();
+  const { pathname } = useLocation();
+  const isDigitalCardPage =
+    pathname === '/anand-yadav' || pathname === '/about/anand-yadav';
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-clip bg-white dark:bg-[#111827] text-[#164059] dark:text-[#F9FAFB]">
-      <Preloader />
+      {!isDigitalCardPage ? <Preloader /> : null}
       <Header />
       <main className="flex-1 min-w-0">{children ?? <Outlet />}</main>
       <Footer />
-      <FloatingActions />
-      <SocialProofToast />
-      <ExitIntentPopup />
-      <ConsentBanner />
+      {!isDigitalCardPage ? (
+        <>
+          <FloatingActions />
+          <SocialProofToast />
+          <ExitIntentPopup />
+          <ConsentBanner />
+        </>
+      ) : null}
 
       <Modal
         isOpen={isOpen}

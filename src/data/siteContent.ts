@@ -5,6 +5,7 @@ export const GENERATED_ASSETS = {
   industrialSolar: '/src/assets/images/segment_industrial_solar_1796599350656.jpg',
   agriculturalSolar: '/src/assets/images/segment_agriculture_solar_1796599352040.jpg',
   solutionSolarSystem: '/src/assets/images/solution_solar_system_1796599352567.jpg',
+  founderPortrait: '/src/assets/images/anand_yadav_portrait.png',
 } as const;
 
 export interface CustomerSegment {

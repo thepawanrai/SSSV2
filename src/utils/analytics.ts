@@ -121,7 +121,9 @@ export type TrackedEventName =
   | 'channel_partner_application'
   | 'referral_application'
   | 'newsletter_subscription'
-  | 'chatbot_enquiry';
+  | 'chatbot_enquiry'
+  | 'gmb_listing_click'
+  | 'gmb_review_click';
 
 export function trackConversionEvent(eventName: TrackedEventName, params: Record<string, unknown> = {}) {
   const w = window as unknown as {

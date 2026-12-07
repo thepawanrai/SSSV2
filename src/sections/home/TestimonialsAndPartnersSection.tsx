@@ -122,7 +122,7 @@ export function TestimonialsAndPartnersSection() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <SectionHeading
                 kicker="Solar Company Partners"
-                title="Our Solar Technology & Brand Partners"
+                title="Our Partners"
                 subtitle="We work alongside leading solar panel, inverter, battery storage, and financing companies to deliver dependable installations."
               />
               <div className="flex flex-wrap items-center gap-4 shrink-0">
