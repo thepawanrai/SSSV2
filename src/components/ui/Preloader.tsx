@@ -22,7 +22,7 @@ export function Preloader() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#FAF8FA] p-6 transition-all duration-400 ease-out ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#faf8fb] p-6 transition-all duration-400 ease-out ${
         fading ? 'opacity-0 scale-[1.02] pointer-events-none' : 'opacity-100 scale-100'
       }`}
     >
