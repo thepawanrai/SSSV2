@@ -35,24 +35,37 @@ export function createApp() {
     }),
   );
 
-  app.use(
-    cors({
-      origin: (origin, callback) => {
-        if (!origin) return callback(null, true);
-        if (
-          origin.startsWith('http://localhost') ||
-          origin.startsWith('http://127.0.0.1') ||
-          origin === serverEnv.appBaseUrl ||
-          origin.endsWith('.run.app')
-        ) {
-          return callback(null, true);
-        }
-        return callback(new Error('Origin not allowed by CORS policy.'));
-      },
-      credentials: false,
-    }),
-  );
+  const apiCorsMiddleware = cors((req, callback) => {
+    const originHeader = req.headers.origin;
+    const origin = Array.isArray(originHeader) ? originHeader[0] : originHeader;
+    if (!origin) {
+      callback(null, { origin: true, credentials: false });
+      return;
+    }
 
+    const rawHostHeader = req.headers['x-forwarded-host'] || req.headers.host || '';
+    const rawHost = Array.isArray(rawHostHeader) ? rawHostHeader[0] : rawHostHeader;
+    const requestHost = rawHost.split(',')[0].trim().toLowerCase();
+
+    let originHost = '';
+    try {
+      originHost = new URL(origin).host.toLowerCase();
+    } catch {
+      callback(null, { origin: false, credentials: false });
+      return;
+    }
+
+    const isAllowed =
+      (requestHost && originHost === requestHost) ||
+      origin.startsWith('http://localhost') ||
+      origin.startsWith('http://127.0.0.1') ||
+      origin === serverEnv.appBaseUrl ||
+      origin.endsWith('.run.app');
+
+    callback(null, { origin: isAllowed, credentials: false });
+  });
+
+  app.use('/api', apiCorsMiddleware);
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true, limit: '2mb' }));
   app.use(sanitizeRequestMiddleware);

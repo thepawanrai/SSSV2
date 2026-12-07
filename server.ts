@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serverEnv } from './server/config/env.ts';
@@ -15,8 +16,12 @@ async function bootstrap() {
   }
 
   const app = createApp();
+  const distIndexHtml = path.resolve(__dirname, 'dist', 'index.html');
+  const isCompiledServerEntry = path.basename(__filename) === 'server.js';
+  const shouldServeProductionBuild =
+    serverEnv.isProduction || (isCompiledServerEntry && fs.existsSync(distIndexHtml));
 
-  if (serverEnv.isProduction) {
+  if (shouldServeProductionBuild) {
     mountProductionStatic(app, __dirname);
   } else {
     const { createServer: createViteServer } = await import('vite');
