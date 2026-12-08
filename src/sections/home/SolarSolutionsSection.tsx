@@ -7,11 +7,10 @@ import { Reveal } from '../../components/ui/Motion';
 
 export function SolarSolutionsSection() {
   return (
-    <section className="py-16 lg:py-24 bg-[#F8FAFC] dark:bg-[#1F2937] border-y border-slate-200/70 dark:border-slate-800">
+    <section className="py-16 lg:py-24 bg-white dark:bg-[#1F2937] border-y border-slate-200/70 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            kicker="System Architectures"
             title="Solar Energy Architectures"
             subtitle="Choose between grid-synchronized savings, autonomous off-grid reliability, or hybrid battery backup."
           />
@@ -34,9 +33,6 @@ export function SolarSolutionsSection() {
                 </div>
 
                 <div className="p-6 sm:p-7 flex flex-col flex-1">
-                  <p className="font-mono-tabular text-xs font-bold text-[#217B3F] dark:text-[#63A838] mb-2">
-                    0{idx + 1} · {sol.shortName}
-                  </p>
                   <h3 className="text-xl font-bold text-[#164059] dark:text-[#F9FAFB] mb-2.5">
                     {sol.title}
                   </h3>
@@ -56,7 +52,7 @@ export function SolarSolutionsSection() {
                       className="flex items-center justify-between text-sm font-bold text-[#164059] dark:text-[#FBD40B]"
                     >
                       <span>Explore More</span>
-                      <span className="w-9 h-9 rounded-full bg-slate-100 dark:bg-[#1F2937] group-hover:bg-[#FBD40B] text-[#164059] flex items-center justify-center transition-colors duration-300">
+                      <span className="w-9 h-9 rounded-full bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] group-hover:bg-[#FBD40B] group-hover:border-[#FBD40B] text-[#164059] flex items-center justify-center transition-colors duration-300">
                         <ArrowUpRight
                           className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45"
                           aria-hidden="true"

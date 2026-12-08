@@ -9,7 +9,7 @@
 
     /* Palette derived from Satya Solar Solution brand logos + crisp White canvas */
     --color-polar-white: #FFFFFF;
-    --color-polar-surface: #F8FAFC;
+    --color-polar-surface: #FFFFFF;
     --color-marine-navy: #164059;
     --color-deep-navy: #102F42;
     --color-solar-yellow: #FBD40B;
@@ -107,8 +107,21 @@
   animation: solor-float-gentle 5s ease-in-out infinite;
 }
 
+@keyframes solor-hiring-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
 .animate-solor-hero-zoom {
   animation: solor-hero-zoom 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hiring-blink {
+  animation: solor-hiring-blink 1.2s ease-in-out infinite;
 }
 
 /* Diagonal sunlit glass sheen overlay on solar cards */

@@ -15,12 +15,11 @@ export function BlogAndFinalCtaSection() {
   return (
     <>
       {/* SECTION 14 - BLOG */}
-      <section className="py-16 lg:py-24 bg-[#F8FAFC] dark:bg-[#1F2937] border-t border-slate-200/70 dark:border-slate-800">
+      <section className="py-16 lg:py-24 bg-white dark:bg-[#1F2937] border-t border-slate-200/70 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <SectionHeading
-                kicker="Knowledge & Buyer Guides"
                 title="Solar Insights & Resources"
                 subtitle="Practical guides for homeowners, restaurants, hospitality venues, and commercial buyers evaluating rooftop solar in Lucknow."
               />
@@ -65,9 +64,6 @@ export function BlogAndFinalCtaSection() {
               />
 
               <div className="relative z-10 max-w-3xl mx-auto">
-                <p className="text-xs font-bold tracking-wider uppercase text-[#FDE45C] mb-3">
-                  Start Your Transition in Lucknow
-                </p>
                 <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                   Ready to Switch to Solar?
                 </h2>

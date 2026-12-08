@@ -21,6 +21,10 @@ import {
 } from '../../middleware/upload.ts';
 import { generateChatbotResponse } from '../../services/chatbotService.ts';
 import {
+  isGoogleSheetsWebhookConfigured,
+  pushRecordToGoogleSheets,
+} from '../../services/googleSheetsService.ts';
+import {
   generateSafeCode,
   isValidEmail,
   isValidPhone,
@@ -30,12 +34,12 @@ import {
 const router = Router();
 
 function ensureDb(res: Response): boolean {
-  if (!isDbConnected()) {
+  if (!isDbConnected() && !isGoogleSheetsWebhookConfigured()) {
     res.status(503).json({
       ok: false,
       dbConnected: false,
       message:
-        'Database connection is not configured yet. Please configure MONGODB_URI to store submissions, or call +91 9889285285.',
+        'Database connection is not configured yet. Please configure MONGODB_URI or GOOGLE_SHEETS_WEBHOOK_URL, or call +91 9889285285.',
     });
     return false;
   }
@@ -154,17 +158,38 @@ router.post('/leads', publicSubmissionLimiter, async (req: Request, res: Respons
     ]);
     const enquirySource = allowedSources.has(source) ? source : 'site_visit_form';
 
-    const { lead } = await createOrDeduplicateLead({
+    const {
+      lead,
+    } = isDbConnected()
+      ? await createOrDeduplicateLead({
+          name,
+          phone,
+          email,
+          city,
+          customerCategory,
+          interestedSolution,
+          monthlyElectricityBill: Number.isFinite(monthlyElectricityBill) ? monthlyElectricityBill : undefined,
+          rooftopAreaSqFt: Number.isFinite(rooftopAreaSqFt) ? rooftopAreaSqFt : undefined,
+          preferredDate,
+          enquirySource,
+          message,
+        })
+      : { lead: { _id: generateSafeCode('LEAD') } };
+
+    void pushRecordToGoogleSheets('Leads', {
+      id: String(lead._id),
       name,
       phone,
       email,
       city,
+      state: 'Uttar Pradesh',
       customerCategory,
       interestedSolution,
-      monthlyElectricityBill: Number.isFinite(monthlyElectricityBill) ? monthlyElectricityBill : undefined,
-      rooftopAreaSqFt: Number.isFinite(rooftopAreaSqFt) ? rooftopAreaSqFt : undefined,
+      monthlyElectricityBill: Number.isFinite(monthlyElectricityBill) ? monthlyElectricityBill : '',
+      rooftopAreaSqFt: Number.isFinite(rooftopAreaSqFt) ? rooftopAreaSqFt : '',
       preferredDate,
       enquirySource,
+      status: 'New',
       message,
     });
 
@@ -213,34 +238,52 @@ router.post('/contact', publicSubmissionLimiter, async (req: Request, res: Respo
   }
 
   try {
-    const { lead } = await createOrDeduplicateLead({
-      name: fullName,
-      phone: mobile,
-      email,
-      city,
-      customerCategory,
-      interestedSolution: interestedService,
-      monthlyElectricityBill: Number.isFinite(monthlyBill) ? monthlyBill : undefined,
-      enquirySource: 'contact_form',
-      message,
-    });
+    let enquiryId: unknown = generateSafeCode('ENQ');
+    if (isDbConnected()) {
+      const { lead } = await createOrDeduplicateLead({
+        name: fullName,
+        phone: mobile,
+        email,
+        city,
+        customerCategory,
+        interestedSolution: interestedService,
+        monthlyElectricityBill: Number.isFinite(monthlyBill) ? monthlyBill : undefined,
+        enquirySource: 'contact_form',
+        message,
+      });
 
-    const enquiry = await ContactEnquiry.create({
+      const enquiry = await ContactEnquiry.create({
+        fullName,
+        mobile,
+        email,
+        city,
+        customerCategory,
+        interestedService,
+        monthlyBill: Number.isFinite(monthlyBill) ? monthlyBill : undefined,
+        message,
+        source: 'contact_form',
+        leadId: lead._id,
+      });
+      enquiryId = enquiry._id;
+    }
+
+    void pushRecordToGoogleSheets('Contact Enquiries', {
+      id: String(enquiryId),
       fullName,
       mobile,
       email,
       city,
       customerCategory,
       interestedService,
-      monthlyBill: Number.isFinite(monthlyBill) ? monthlyBill : undefined,
+      monthlyBill: Number.isFinite(monthlyBill) ? monthlyBill : '',
       message,
       source: 'contact_form',
-      leadId: lead._id,
+      status: 'New',
     });
 
     res.status(201).json({
       ok: true,
-      enquiryId: enquiry._id,
+      enquiryId,
       message:
         'Thank you for contacting Satya Solar Solution. Our Lucknow office has logged your enquiry and will respond shortly.',
     });
@@ -407,6 +450,22 @@ router.post('/calculators/installation', publicSubmissionLimiter, async (req: Re
     }
   }
 
+  if (name.length >= 2 || isValidPhone(phone) || email) {
+    void pushRecordToGoogleSheets('Calculator Leads', {
+      id: String(calculatorLeadId || generateSafeCode('CALC')),
+      calculatorType: 'installation',
+      name: name || 'Calculator Visitor',
+      phone,
+      email,
+      city,
+      preferredSystem,
+      monthlyBill,
+      recommendedCapacityKw: recommendedKw,
+      estimatedMonthlySavingsInr: estimatedMonthlySavings,
+      estimatedInstallationCostInr: estimatedCost ?? '',
+    });
+  }
+
   res.json({
     ok: true,
     savedToDb,
@@ -497,6 +556,22 @@ router.post('/calculators/energy', publicSubmissionLimiter, async (req: Request,
     }
   }
 
+  if (name.length >= 2 || isValidPhone(phone) || email) {
+    void pushRecordToGoogleSheets('Calculator Leads', {
+      id: generateSafeCode('ECALC'),
+      calculatorType: 'energy',
+      name: name || 'Energy Calculator Visitor',
+      phone,
+      email,
+      city: location,
+      preferredSystem: 'Energy Calculator',
+      monthlyBill: '',
+      recommendedCapacityKw: capacityKw,
+      estimatedMonthlySavingsInr: Math.round(estimatedPeriodSavingsInr / (12 * Math.max(1, periodYears))),
+      estimatedInstallationCostInr: '',
+    });
+  }
+
   res.json({ ok: true, savedToDb, results });
 });
 
@@ -530,26 +605,44 @@ router.post(
 
     try {
       const requestId = generateSafeCode('SR');
-      const created = await ServiceRequest.create({
+      let statusVal = 'Received';
+
+      if (isDbConnected()) {
+        const created = await ServiceRequest.create({
+          requestId,
+          name,
+          mobile,
+          email,
+          installationAddress,
+          systemType: ['On-Grid', 'Off-Grid', 'Hybrid', 'Other'].includes(systemType)
+            ? systemType
+            : 'On-Grid',
+          issueCategory,
+          description,
+          photoUrls,
+          preferredCallbackTime,
+        });
+        statusVal = created.status;
+      }
+
+      void pushRecordToGoogleSheets('Service Requests', {
         requestId,
         name,
         mobile,
         email,
         installationAddress,
-        systemType: ['On-Grid', 'Off-Grid', 'Hybrid', 'Other'].includes(systemType)
-          ? systemType
-          : 'On-Grid',
+        systemType,
         issueCategory,
         description,
-        photoUrls,
         preferredCallbackTime,
+        status: statusVal,
       });
 
       res.status(201).json({
         ok: true,
-        requestId: created.requestId,
-        status: created.status,
-        message: `Service request ${created.requestId} logged successfully. Save this ID to track progress.`,
+        requestId,
+        status: statusVal,
+        message: `Service request ${requestId} logged successfully. Save this ID to track progress.`,
       });
     } catch (err) {
       console.error('[Service Request Error]', err);
@@ -615,7 +708,19 @@ router.post('/support/tickets', publicSubmissionLimiter, async (req: Request, re
   }
 
   const ticketCode = generateSafeCode('TKT');
-  const ticket = await SupportTicket.create({
+  if (isDbConnected()) {
+    await SupportTicket.create({
+      ticketCode,
+      name,
+      phone,
+      email,
+      subject,
+      category,
+      message,
+    });
+  }
+
+  void pushRecordToGoogleSheets('Support Tickets', {
     ticketCode,
     name,
     phone,
@@ -623,12 +728,13 @@ router.post('/support/tickets', publicSubmissionLimiter, async (req: Request, re
     subject,
     category,
     message,
+    status: 'Open',
   });
 
   res.status(201).json({
     ok: true,
-    ticketCode: ticket.ticketCode,
-    message: `Support ticket ${ticket.ticketCode} created successfully.`,
+    ticketCode,
+    message: `Support ticket ${ticketCode} created successfully.`,
   });
 });
 
@@ -658,7 +764,20 @@ router.post('/referrals', publicSubmissionLimiter, async (req: Request, res: Res
   }
 
   const referralId = generateSafeCode('REF');
-  const referral = await ReferralApplication.create({
+  if (isDbConnected()) {
+    await ReferralApplication.create({
+      referralId,
+      referrerName,
+      referrerPhone,
+      referrerEmail,
+      friendName,
+      friendPhone,
+      friendCity,
+      notes,
+    });
+  }
+
+  void pushRecordToGoogleSheets('Referrals', {
     referralId,
     referrerName,
     referrerPhone,
@@ -667,12 +786,13 @@ router.post('/referrals', publicSubmissionLimiter, async (req: Request, res: Res
     friendPhone,
     friendCity,
     notes,
+    status: 'Registered',
   });
 
   res.status(201).json({
     ok: true,
-    referralId: referral.referralId,
-    message: `Referral registered with ID ${referral.referralId}. Thank you for recommending Satya Solar Solution!`,
+    referralId,
+    message: `Referral registered with ID ${referralId}. Thank you for recommending Satya Solar Solution!`,
   });
 });
 
@@ -705,7 +825,24 @@ router.post('/partners/apply', publicSubmissionLimiter, async (req: Request, res
     return;
   }
 
-  const app = await ChannelPartnerApplication.create({
+  let partnerAppId: unknown = generateSafeCode('PTR');
+  if (isDbConnected()) {
+    const appDoc = await ChannelPartnerApplication.create({
+      businessName,
+      contactPerson,
+      phone,
+      email,
+      city,
+      state,
+      businessType,
+      experience,
+      message,
+    });
+    partnerAppId = appDoc._id;
+  }
+
+  void pushRecordToGoogleSheets('Channel Partners', {
+    id: String(partnerAppId),
     businessName,
     contactPerson,
     phone,
@@ -715,11 +852,12 @@ router.post('/partners/apply', publicSubmissionLimiter, async (req: Request, res
     businessType,
     experience,
     message,
+    status: 'Pending',
   });
 
   res.status(201).json({
     ok: true,
-    applicationId: app._id,
+    applicationId: partnerAppId,
     message: 'Your channel partner application has been submitted for review.',
   });
 });
@@ -749,16 +887,32 @@ router.post(
       return;
     }
 
-    let validCareerId = undefined;
-    if (careerId) {
-      const exists = await Career.findById(careerId).select('_id').lean();
-      if (exists) validCareerId = exists._id;
+    const resumeUrl = req.file ? `/uploads/resumes/${req.file.filename}` : '';
+    let applicationId: unknown = generateSafeCode('JOB');
+
+    if (isDbConnected()) {
+      let validCareerId = undefined;
+      if (careerId) {
+        const exists = await Career.findById(careerId).select('_id').lean();
+        if (exists) validCareerId = exists._id;
+      }
+
+      const application = await JobApplication.create({
+        careerId: validCareerId,
+        jobTitle,
+        applicantName,
+        email,
+        phone,
+        city,
+        experienceYears,
+        coverNote,
+        resumeUrl,
+      });
+      applicationId = application._id;
     }
 
-    const resumeUrl = req.file ? `/uploads/resumes/${req.file.filename}` : '';
-
-    const application = await JobApplication.create({
-      careerId: validCareerId,
+    void pushRecordToGoogleSheets('Job Applications', {
+      id: String(applicationId),
       jobTitle,
       applicantName,
       email,
@@ -767,11 +921,12 @@ router.post(
       experienceYears,
       coverNote,
       resumeUrl,
+      status: 'Submitted',
     });
 
     res.status(201).json({
       ok: true,
-      applicationId: application._id,
+      applicationId,
       message: 'Your job application has been submitted successfully.',
     });
   },
@@ -786,11 +941,19 @@ router.post('/newsletter', publicSubmissionLimiter, async (req: Request, res: Re
     return;
   }
 
-  await NewsletterSubscriber.findOneAndUpdate(
-    { email },
-    { email, status: 'Subscribed' },
-    { upsert: true, new: true },
-  );
+  if (isDbConnected()) {
+    await NewsletterSubscriber.findOneAndUpdate(
+      { email },
+      { email, status: 'Subscribed' },
+      { upsert: true, new: true },
+    );
+  }
+
+  void pushRecordToGoogleSheets('Newsletter', {
+    email,
+    source: 'website_footer',
+    status: 'Subscribed',
+  });
 
   res.status(201).json({ ok: true, message: 'Subscribed to Satya Solar Solution updates.' });
 });
@@ -809,19 +972,38 @@ router.post('/chatbot/message', publicSubmissionLimiter, async (req: Request, re
   }
 
   // Optional lead capture directly inside chatbot
-  if (visitorName.length >= 2 && isValidPhone(visitorPhone) && isDbConnected()) {
-    try {
-      await createOrDeduplicateLead({
-        name: visitorName,
-        phone: visitorPhone,
-        customerCategory: category,
-        interestedSolution: 'Chatbot Solar Inquiry',
-        enquirySource: 'chatbot',
-        message,
-      });
-    } catch {
-      // Non-blocking lead log
+  if (visitorName.length >= 2 && isValidPhone(visitorPhone)) {
+    if (isDbConnected()) {
+      try {
+        await createOrDeduplicateLead({
+          name: visitorName,
+          phone: visitorPhone,
+          customerCategory: category,
+          interestedSolution: 'Chatbot Solar Inquiry',
+          enquirySource: 'chatbot',
+          message,
+        });
+      } catch {
+        // Non-blocking lead log
+      }
     }
+
+    void pushRecordToGoogleSheets('Leads', {
+      id: generateSafeCode('CHAT'),
+      name: visitorName,
+      phone: visitorPhone,
+      email: '',
+      city: 'Lucknow',
+      state: 'Uttar Pradesh',
+      customerCategory: category,
+      interestedSolution: 'Chatbot Solar Inquiry',
+      monthlyElectricityBill: '',
+      rooftopAreaSqFt: '',
+      preferredDate: '',
+      enquirySource: 'chatbot',
+      status: 'New',
+      message,
+    });
   }
 
   try {

@@ -48,9 +48,24 @@ export const BRAND_CONFIG = {
     'Starting with dedicated rooftop and ground-mounted solar infrastructure in Lucknow and Uttar Pradesh, structured to scale into energy storage, microgrids, and broader new-energy solutions.',
   socialLinks: [
     { label: 'LinkedIn', href: '#linkedin', platform: 'linkedin', status: 'placeholder' },
-    { label: 'Instagram', href: '#instagram', platform: 'instagram', status: 'placeholder' },
-    { label: 'Facebook', href: '#facebook', platform: 'facebook', status: 'placeholder' },
-    { label: 'YouTube', href: '#youtube', platform: 'youtube', status: 'placeholder' },
+    {
+      label: 'Instagram',
+      href: 'https://www.instagram.com/satyasolarsolution',
+      platform: 'instagram',
+      status: 'configured',
+    },
+    {
+      label: 'Facebook',
+      href: 'https://www.facebook.com/satyasolarsolution/',
+      platform: 'facebook',
+      status: 'configured',
+    },
+    {
+      label: 'YouTube',
+      href: 'https://www.youtube.com/@SatyaSolarSolution',
+      platform: 'youtube',
+      status: 'configured',
+    },
   ] as SocialLink[],
   copyrightYear: new Date().getFullYear(),
 } as const;

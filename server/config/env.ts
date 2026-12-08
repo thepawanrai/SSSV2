@@ -24,4 +24,6 @@ export const serverEnv = {
   emailUser: process.env.EMAIL_USER || '',
   emailPassword: process.env.EMAIL_PASSWORD || '',
   emailFrom: process.env.EMAIL_FROM || '',
+  googleSheetsSyncKey: (process.env.GOOGLE_SHEETS_SYNC_KEY || '').trim(),
+  googleSheetsWebhookUrl: (process.env.GOOGLE_SHEETS_WEBHOOK_URL || '').trim(),
 };

@@ -11,7 +11,6 @@ export function CustomerSegmentsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            kicker="Tailored Solar Sectors"
             title="Solar Solutions Designed for Every Energy Need"
             subtitle="From independent residences in Lucknow to industrial plants and public infrastructure, we engineer systems matched to how you consume power."
           />

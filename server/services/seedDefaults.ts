@@ -223,21 +223,41 @@ const INITIAL_PAGES = [
     pageType: 'legal',
     title: 'Privacy Policy',
     kicker: 'Policy Document',
-    subtitle: 'How Satya Solar Solution collects, uses, and protects enquiry data submitted through this platform.',
+    subtitle: 'How Satya Solar Solution collects, uses, safeguards, and respects enquiry and rooftop solar data submitted through our website.',
     effectiveDate: '2026-12-01',
-    lastUpdatedDate: '2026-12-01',
+    lastUpdatedDate: '2026-12-08',
     sections: [
       {
-        heading: '1. Information Collected',
-        body: 'We collect contact details, site location, electricity bill estimates, uploaded support photos, or resumes voluntarily submitted through website forms.',
+        heading: '1. Introduction & Scope',
+        body: 'Satya Solar Solution operates from SF 003, Parsvnath Plaza, Vibhuti Khund, Near Summit Building, Lucknow, Uttar Pradesh 206010. This Privacy Policy describes how we collect, use, store, and safeguard personal and property information submitted through our website, solar calculators, consultation forms, referral and partner portals, support desk, and career applications.',
       },
       {
-        heading: '2. Purpose of Processing',
-        body: 'Submitted records are used strictly for site visit coordination, engineering quotations, maintenance ticket handling, recruitment, or partner evaluation.',
+        heading: '2. Information We Collect',
+        body: 'We collect contact details (name, 10-digit mobile, email, city), property and energy information (roof area, connection type, electricity bill estimates, DISCOM consumer details when provided for subsidy/net-metering help), support photos/resumes uploaded voluntarily, and essential local browser preferences.',
       },
       {
-        heading: '3. Review Notice',
-        body: 'This policy template is editable by administrators and should undergo formal legal review prior to commercial publication.',
+        heading: '3. How We Use Your Information',
+        body: 'Submitted details are used strictly to schedule free Lucknow/UP site surveys, prepare solar proposals and financing estimates, assist with PM Surya Ghar / JanSamarth / UPPCL-MVVNL net-metering filings, handle maintenance tickets, and process referrals, partner inquiries, or job applications.',
+      },
+      {
+        heading: '4. Information Sharing & Confidentiality',
+        body: 'We do not sell or rent customer contact numbers to third-party marketing brokers. Information is shared strictly as needed with official government/utility/lending portals requested by the customer, authorized OEM warranty teams, and encrypted infrastructure providers.',
+      },
+      {
+        heading: '5. Cookies & Browser Storage',
+        body: 'Essential browser storage remembers theme and consent preferences. Optional analytics measure calculator and page usefulness without selling personal identities.',
+      },
+      {
+        heading: '6. Data Security & Retention',
+        body: 'Form submissions travel over HTTPS encryption and are access-restricted to authorized staff. Records are retained only as needed for quotations, active installation warranties/AMC support, and Indian statutory requirements.',
+      },
+      {
+        heading: '7. Your Rights & Choices',
+        body: 'You may request access to, correction of, or deletion of your submitted contact records at any time by writing to support@satyasolarsolution.com or calling +91 9889285285.',
+      },
+      {
+        heading: '8. Policy Updates & Grievance Redressal',
+        body: 'Updated versions appear with a revised effective date. Privacy inquiries sent to support@satyasolarsolution.com are reviewed within 7 working days.',
       },
     ],
     isPublished: true,
@@ -245,19 +265,43 @@ const INITIAL_PAGES = [
   {
     slug: 'terms-and-conditions',
     pageType: 'legal',
-    title: 'Terms and Conditions',
+    title: 'Terms & Conditions',
     kicker: 'Policy Document',
-    subtitle: 'Terms governing informational use of the Satya Solar Solution website and calculators.',
+    subtitle: 'Terms governing website calculators, indicative solar estimates, PM Surya Ghar subsidies, financing guidance, warranties, and EPC services.',
     effectiveDate: '2026-12-01',
-    lastUpdatedDate: '2026-12-01',
+    lastUpdatedDate: '2026-12-08',
     sections: [
       {
-        heading: '1. Informational Estimates',
-        body: 'Solar calculator outputs and informational articles are indicative only. Actual generation, pricing, and savings depend on site inspection and written contracts.',
+        heading: '1. Acceptance of Terms',
+        body: 'By using the Satya Solar Solution website, calculators, or submission portals, you agree to these Terms & Conditions and confirm accuracy of details provided on behalf of your household or organization.',
       },
       {
-        heading: '2. Government Subsidies & Approvals',
-        body: 'Any references to PM Surya Ghar Yojana or net metering remain subject to official MNRE, UPNEDA, and local DISCOM rules.',
+        heading: '2. Indicative Website Content & Calculator Outputs',
+        body: 'Calculator outputs (capacity, savings, subsidy amounts, payback years, EMI schedules) are indicative estimates. Final hardware BOM, structural engineering, pricing, and timelines are governed exclusively by signed written proposals after site inspection.',
+      },
+      {
+        heading: '3. Government Subsidies & DISCOM Net Metering',
+        body: 'Central subsidies under PM Surya Ghar: Muft Bijli Yojana and bidirectional net-metering approvals are governed strictly by MNRE, UPNEDA, and UPPCL/MVVNL rules and DCR compliance active at the time of application.',
+      },
+      {
+        heading: '4. Solar Loans & Third-Party Financing',
+        body: 'Loan interest rates, tenures, and sanctions via JanSamarth, PSU banks, or NBFCs remain solely at lender discretion subject to KYC and credit checks.',
+      },
+      {
+        heading: '5. Electricity Generation & Bill Savings Disclaimer',
+        body: 'Actual generation and savings depend on sunlight, shading, panel cleaning, grid uptime, DISCOM tariffs, and consumption patterns. Zero utility billing is not guaranteed.',
+      },
+      {
+        heading: '6. Payments, Handover & Warranties',
+        body: 'Payment milestones, GST billing, OEM panel/inverter warranties, and workmanship coverage follow the signed customer contract and commissioning certificate.',
+      },
+      {
+        heading: '7. Acceptable Use & Intellectual Property',
+        body: 'Website content and custom calculators belong to Satya Solar Solution; partner trademarks belong to their respective owners. Fraudulent submissions or scraping are prohibited.',
+      },
+      {
+        heading: '8. Limitation of Liability & Governing Law',
+        body: 'Neither party is liable for grid outages, DISCOM meter shortages, or force majeure delays. Governed by the laws of India with jurisdiction in Lucknow, Uttar Pradesh.',
       },
     ],
     isPublished: true,
@@ -267,17 +311,37 @@ const INITIAL_PAGES = [
     pageType: 'legal',
     title: 'Cancellation Policy',
     kicker: 'Policy Document',
-    subtitle: 'Guidelines for rescheduling or cancelling site surveys and project orders.',
+    subtitle: 'Clear guidelines for rescheduling site visits, project order cancellations, non-refundable utility fees, and refund timelines.',
     effectiveDate: '2026-12-01',
-    lastUpdatedDate: '2026-12-01',
+    lastUpdatedDate: '2026-12-08',
     sections: [
       {
-        heading: '1. Free Site Visit Appointments',
-        body: 'Site visits in Lucknow may be rescheduled or cancelled prior to engineer dispatch by calling +91 9889285285.',
+        heading: '1. Free Site Visit & Consultation Appointments',
+        body: 'Site visits in Lucknow and nearby districts carry zero fee and may be rescheduled or cancelled prior to engineer dispatch by calling +91 9889285285.',
       },
       {
-        heading: '2. EPC Orders',
-        body: 'Order cancellations after equipment procurement or structural fabrication are governed by the terms in the signed customer contract.',
+        heading: '2. Cancellation Before Material Procurement or Dispatch',
+        body: 'If cancelled in writing prior to material dispatch, custom fabrication, or portal charges, refundable advances are returned after deducting verifiable administrative or statutory fees already paid.',
+      },
+      {
+        heading: '3. Cancellation After Equipment Procurement or Delivery',
+        body: 'Once modules, inverters, or custom structures are procured or delivered, cancellations are subject to actual logistics, restocking, fabrication, and installation labour costs incurred.',
+      },
+      {
+        heading: '4. Non-Refundable Utility, Portal & Financing Fees',
+        body: 'Fees paid to UPPCL, MVVNL, UPNEDA, or banks are governed by their respective refund policies and are non-refundable through Satya Solar Solution.',
+      },
+      {
+        heading: '5. Cancellation Due to Site or DISCOM Non-Feasibility',
+        body: 'If structural or utility feasibility prevents installation as planned and no alternative design works, unutilized customer advance is refunded per agreement terms.',
+      },
+      {
+        heading: '6. Refund Timeline & Payment Mode',
+        body: 'Approved refunds are processed within 7–14 business days via NEFT/RTGS/UPI or original banking channel to the contracting customer account (no cash refunds).',
+      },
+      {
+        heading: '7. How to Request a Cancellation or Reschedule',
+        body: 'Email support@satyasolarsolution.com or call +91 9889285285 with your full name, registered mobile number, quotation/booking reference, and reason.',
       },
     ],
     isPublished: true,

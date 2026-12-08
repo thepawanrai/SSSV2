@@ -10,7 +10,7 @@ import {
   Eye,
   HeartHandshake,
   ShieldCheck,
-  Sparkles,
+  Sun,
   Target,
   Wrench,
 } from 'lucide-react';
@@ -45,7 +45,7 @@ const CORE_VALUES = [
     title: 'Forward-Looking Innovation',
     description:
       'Adopting modern Mono-PERC, TOPCon, and hybrid storage architectures ready for evolving Indian energy needs.',
-    icon: Sparkles,
+    icon: Sun,
   },
 ];
 
@@ -122,7 +122,7 @@ export function AboutPage() {
       </section>
 
       {/* PURPOSE, MISSION & VISION */}
-      <section className="py-14 lg:py-20 bg-[#F8FAFC] dark:bg-[#1F2937] border-y border-slate-200/70 dark:border-slate-800">
+      <section className="py-14 lg:py-20 bg-white dark:bg-[#1F2937] border-y border-slate-200/70 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-bold uppercase tracking-wider text-[#217B3F] dark:text-[#63A838] mb-2">
@@ -196,7 +196,7 @@ export function AboutPage() {
               return (
                 <article
                   key={val.title}
-                  className="bg-[#F8FAFC] dark:bg-[#263244] border border-slate-200/80 dark:border-slate-700 rounded-[22px] p-6 space-y-3"
+                  className="bg-white dark:bg-[#263244] border border-slate-200/80 dark:border-slate-700 rounded-[22px] p-6 space-y-3"
                 >
                   <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white dark:bg-[#1F2937] border border-slate-200 dark:border-slate-700 text-[#217B3F] dark:text-[#FBD40B]">
                     <Icon className="w-5 h-5" aria-hidden="true" />
@@ -414,7 +414,7 @@ export function LeadershipTeamPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white dark:bg-[#263244] border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
             {/* Executive Portrait */}
-            <div className="md:col-span-5 bg-slate-100 dark:bg-[#1F2937] aspect-[3/4] md:aspect-auto md:min-h-[380px] border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div className="md:col-span-5 bg-white dark:bg-[#1F2937] aspect-[3/4] md:aspect-auto md:min-h-[380px] border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 overflow-hidden">
               <SmartImage
                 src={GENERATED_ASSETS.founderPortrait}
                 alt={`${BRAND_CONFIG.founder.name} - Founder, CMD & CEO of ${BRAND_CONFIG.brandName}`}

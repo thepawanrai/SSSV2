@@ -179,7 +179,7 @@ export function ChatbotWidget({
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/70 dark:bg-[#1F2937]">
+      <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-white dark:bg-[#1F2937]">
         {messages.map((m) => (
           <div
             key={m.id}

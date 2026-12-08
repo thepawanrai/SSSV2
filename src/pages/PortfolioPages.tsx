@@ -1,10 +1,25 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, Building2, Camera, MapPin, Video } from 'lucide-react';
 import {
+  ArrowRight,
+  Building2,
+  Camera,
+  CheckCircle2,
+  Landmark,
+  MapPin,
+  ShieldCheck,
+  Sun,
+  Users,
+  Video,
+} from 'lucide-react';
+import {
+  BRAND_COLLABORATORS,
+  FINANCE_PARTNERS,
   GENERATED_ASSETS,
+  INSTITUTIONAL_PARTNERS,
   PORTFOLIO_TEMPLATES,
   TESTIMONIAL_TEMPLATES,
+  WORKING_PARTNERS,
 } from '../data/siteContent';
 import { useConsultation } from '../contexts/ConsultationContext';
 import { SeoMeta } from '../components/seo/SeoMeta';
@@ -77,7 +92,7 @@ export function PortfolioListingPage() {
 
       <section className="py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-100 dark:bg-[#1F2937] rounded-xl w-full sm:w-fit max-w-full mb-8">
+          <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] rounded-xl w-full sm:w-fit max-w-full mb-8">
             {PORTFOLIO_CATEGORIES.map((cat) => (
               <button
                 key={cat}
@@ -85,7 +100,7 @@ export function PortfolioListingPage() {
                 onClick={() => setFilter(cat)}
                 className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   filter === cat
-                    ? 'bg-white dark:bg-[#263244] text-[#164059] dark:text-[#FBD40B] shadow-xs'
+                    ? 'bg-[#102F42] text-white dark:bg-[#FBD40B] dark:text-[#102F42] shadow-xs'
                     : 'text-[#64748B] dark:text-[#CBD5E1] hover:text-[#164059] dark:hover:text-white'
                 }`}
               >
@@ -341,67 +356,335 @@ export function PartnersPage() {
   return (
     <>
       <SeoMeta
-        title="Technology & Channel Partners"
-        description="Verified technology, manufacturing, product, financial, service, and strategic partners of Satya Solar Solution."
+        title="Solar, Finance & Working Partners"
+        description="Explore Satya Solar Solution's Solar OEM brand partners, solar loan and finance partners, and on-ground working & regulatory partners across Lucknow and Uttar Pradesh."
       />
       <PageBanner
         breadcrumbs={[{ label: 'Partners' }]}
         kicker="Ecosystem & Alliances"
         title="Partners"
-        subtitle="Satya Solar Solution publishes only verified Technology, Manufacturing, Product, Financial, Service, and Strategic partners."
+        subtitle="Our ecosystem of solar technology brands, financing support desks, and engineering working partners delivering dependable clean energy across Uttar Pradesh."
       />
-      <section className="py-14 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          {partners.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {partners.map((p) => (
-                <div
-                  key={p._id}
-                  className="p-6 rounded-xl bg-white dark:bg-[#263244] border border-slate-200 dark:border-slate-700 space-y-2"
-                >
-                  {p.logoUrl ? (
-                    <img
-                      src={p.logoUrl}
-                      alt={p.name}
-                      className="h-12 w-auto object-contain mb-2"
-                    />
-                  ) : null}
-                  <p className="text-xs font-semibold text-[#217B3F] dark:text-[#63A838]">
-                    {p.category} Partner
-                  </p>
-                  <h2 className="text-base font-bold text-[#164059] dark:text-white">{p.name}</h2>
-                  {p.description ? (
-                    <p className="text-xs text-[#64748B] dark:text-[#CBD5E1]">{p.description}</p>
-                  ) : null}
+      <section className="py-12 sm:py-16 lg:py-20 bg-white dark:bg-[#111827]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 lg:space-y-20">
+          {/* 1. SOLAR PARTNERS */}
+          <div id="solar-partners" className="space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-3xl space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#217B3F] dark:text-[#63A838]">
+                  <Sun className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>01 · Solar Partners</span>
                 </div>
-              ))}
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#164059] dark:text-[#F9FAFB]">
+                  Solar Partners &amp; Brand Collaborators
+                </h2>
+                <p className="text-sm sm:text-base text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
+                  We source ALMM-listed solar PV modules, BIS-compliant inverters, energy storage,
+                  cabling, switchgear, and galvanized mounting structures from trusted Indian and
+                  global manufacturers.
+                </p>
+              </div>
+              <Link
+                to="/solar-solutions"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#217B3F] dark:text-[#63A838] hover:underline whitespace-nowrap shrink-0"
+              >
+                <span>Explore Solar Architectures</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[1, 2, 3, 4].map((slot) => (
-                <div
-                  key={slot}
-                  className="p-8 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#263244] flex flex-col items-center justify-center text-center"
-                >
-                  <Building2 className="w-8 h-8 text-[#217B3F] dark:text-[#63A838] mb-3" aria-hidden="true" />
-                  <h2 className="text-sm font-bold text-[#164059] dark:text-[#F9FAFB]">
-                    Verified Partner Slot 0{slot}
-                  </h2>
-                  <p className="mt-1 text-xs text-[#64748B] dark:text-[#CBD5E1]">
-                    Reserved for verified partner branding published from Admin CMS.
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
 
-          <div className="p-8 rounded-2xl bg-slate-50/70 dark:bg-[#1F2937] border border-[#FBD40B]/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            {/* Signature Solar Rooftop Brand Showcase Banner */}
+            <div className="relative overflow-hidden rounded-[24px] sm:rounded-[30px] border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-900/5">
+              <img
+                src={GENERATED_ASSETS.heroSolarRooftop}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover object-center scale-105"
+                loading="lazy"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-b from-white/85 via-sky-50/70 to-white/60 dark:from-[#0F172A]/85 dark:via-[#102F42]/75 dark:to-[#0F172A]/85 backdrop-blur-[1px]"
+              />
+
+              <div className="relative z-10 px-4 py-8 sm:px-8 sm:py-12">
+                <h3 className="text-center font-display text-lg sm:text-2xl font-extrabold text-[#102F42] dark:text-white mb-6 sm:mb-8">
+                  Our Premium Brand Collaborators
+                </h3>
+
+                <div className="flex flex-wrap justify-center gap-3.5 sm:gap-4 max-w-6xl mx-auto">
+                  {BRAND_COLLABORATORS.map((brand) => (
+                    <div
+                      key={brand.id}
+                      className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.75rem)] md:w-[calc(25%-0.75rem)] lg:w-[calc(16.666%-0.85rem)] rounded-2xl bg-white px-3.5 py-2.5 h-24 sm:h-[104px] flex items-center justify-center border border-[#F59E0B]/35 shadow-[0_4px_20px_rgba(245,158,11,0.18)]"
+                    >
+                      <img
+                        src={brand.logo}
+                        alt={brand.name}
+                        className="max-h-16 sm:max-h-[72px] w-auto max-w-full object-contain mix-blend-multiply"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-4 sm:mt-5 flex flex-wrap justify-center gap-3.5 sm:gap-4 max-w-6xl mx-auto">
+                  {INSTITUTIONAL_PARTNERS.map((org) => (
+                    <div
+                      key={org.id}
+                      className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.75rem)] md:w-[calc(25%-0.75rem)] lg:w-[calc(16.666%-0.85rem)] rounded-2xl bg-white px-3.5 py-2.5 h-24 sm:h-[104px] flex items-center justify-center border border-[#F59E0B]/35 shadow-[0_4px_20px_rgba(245,158,11,0.18)]"
+                    >
+                      <img
+                        src={org.logo}
+                        alt={org.name}
+                        className="max-h-16 sm:max-h-[72px] w-auto max-w-full object-contain mix-blend-multiply"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Detailed Solar Partner Breakdown Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {BRAND_COLLABORATORS.map((brand) => (
+                <article
+                  key={brand.id}
+                  className="rounded-2xl bg-white dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 p-5 flex items-start gap-4 transition-all hover:border-[#FBD40B] hover:shadow-md"
+                >
+                  <div className="w-24 h-16 rounded-xl bg-white border border-slate-200/80 px-2 py-1.5 flex items-center justify-center shrink-0">
+                    <img
+                      src={brand.logo}
+                      alt={brand.name}
+                      className="max-h-12 w-auto max-w-full object-contain mix-blend-multiply"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#217B3F] dark:text-[#63A838]">
+                      {brand.category}
+                    </span>
+                    <h3 className="text-base font-bold text-[#164059] dark:text-[#F9FAFB]">
+                      {brand.name}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-[#64748B] dark:text-[#CBD5E1]">
+                      {brand.specialty}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. FINANCE PARTNERS */}
+          <div id="finance-partners" className="pt-8 border-t border-slate-200/80 dark:border-slate-800 space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-3xl space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#217B3F] dark:text-[#63A838]">
+                  <Landmark className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>02 · Finance Partners</span>
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#164059] dark:text-[#F9FAFB]">
+                  Finance Partners &amp; Solar Loan Support
+                </h2>
+                <p className="text-sm sm:text-base text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
+                  Switching to solar is simpler when monthly loan installments align with utility
+                  savings. We coordinate financing documentation across public-sector banks,
+                  JanSamarth subsidy loans, and commercial credit desks.
+                </p>
+              </div>
+              <Link
+                to="/finance"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#217B3F] dark:text-[#63A838] hover:underline whitespace-nowrap shrink-0"
+              >
+                <span>Solar Finance &amp; Easy EMI Calculator</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {FINANCE_PARTNERS.map((item) => (
+                <article
+                  key={item.id}
+                  className="h-full rounded-[24px] bg-white dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 p-6 flex flex-col justify-between space-y-5 transition-all hover:border-[#FBD40B] hover:shadow-md"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="w-11 h-11 rounded-xl bg-white dark:bg-[#263244] border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#164059] dark:text-[#FBD40B]">
+                        <Landmark className="w-5 h-5" aria-hidden="true" />
+                      </span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#217B3F] dark:text-[#63A838]">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-[#164059] dark:text-[#F9FAFB]">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#64748B] dark:text-[#CBD5E1]">
+                      {item.summary}
+                    </p>
+                  </div>
+
+                  <ul className="pt-4 border-t border-slate-200/80 dark:border-slate-700 space-y-2">
+                    {item.highlights.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2 text-xs text-[#164059]/90 dark:text-[#CBD5E1]"
+                      >
+                        <CheckCircle2
+                          className="w-4 h-4 text-[#217B3F] dark:text-[#63A838] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* 3. WORKING PARTNERS & RECOGNIZED AUTHORITIES */}
+          <div id="working-partners" className="pt-8 border-t border-slate-200/80 dark:border-slate-800 space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-3xl space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#217B3F] dark:text-[#63A838]">
+                  <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>03 · Working Partners</span>
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#164059] dark:text-[#F9FAFB]">
+                  Working Partners, Utilities &amp; Execution Ecosystem
+                </h2>
+                <p className="text-sm sm:text-base text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
+                  Delivering reliable rooftop and commercial plants requires coordinated execution
+                  across state utilities, structural engineers, licensed electrical crews, and
+                  regional service associates.
+                </p>
+              </div>
+              <Link
+                to="/become-a-channel-partner"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#217B3F] dark:text-[#63A838] hover:underline whitespace-nowrap shrink-0"
+              >
+                <span>Join Our Working Network</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {WORKING_PARTNERS.map((item) => (
+                <article
+                  key={item.id}
+                  className="h-full rounded-[24px] bg-white dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 p-6 flex flex-col justify-between space-y-5 transition-all hover:border-[#FBD40B] hover:shadow-md"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="w-11 h-11 rounded-xl bg-white dark:bg-[#263244] border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#217B3F] dark:text-[#63A838]">
+                        <Users className="w-5 h-5" aria-hidden="true" />
+                      </span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#217B3F] dark:text-[#63A838]">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-[#164059] dark:text-[#F9FAFB]">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#64748B] dark:text-[#CBD5E1]">
+                      {item.summary}
+                    </p>
+                  </div>
+
+                  <ul className="pt-4 border-t border-slate-200/80 dark:border-slate-700 space-y-2">
+                    {item.highlights.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2 text-xs text-[#164059]/90 dark:text-[#CBD5E1]"
+                      >
+                        <CheckCircle2
+                          className="w-4 h-4 text-[#217B3F] dark:text-[#63A838] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+
+            {/* Institutional & Regulatory Authorities */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {INSTITUTIONAL_PARTNERS.map((org) => (
+                <article
+                  key={org.id}
+                  className="rounded-2xl bg-white dark:bg-[#263244] border border-slate-200/80 dark:border-slate-700 p-5 flex items-start gap-4"
+                >
+                  <div className="w-24 h-16 rounded-xl bg-white border border-slate-200/80 px-2 py-1.5 flex items-center justify-center shrink-0">
+                    <img
+                      src={org.logo}
+                      alt={org.name}
+                      className="max-h-12 w-auto max-w-full object-contain mix-blend-multiply"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#217B3F] dark:text-[#63A838]">
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{org.category}</span>
+                    </span>
+                    <h3 className="text-sm font-bold text-[#164059] dark:text-[#F9FAFB]">
+                      {org.name}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-[#64748B] dark:text-[#CBD5E1]">
+                      {org.specialty}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Optional CMS-Published Partner Entries */}
+          {partners.length > 0 ? (
+            <div className="pt-8 border-t border-slate-200/80 dark:border-slate-800 space-y-6">
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#164059] dark:text-[#F9FAFB]">
+                Additional Verified Partners
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {partners.map((p) => (
+                  <div
+                    key={p._id}
+                    className="p-6 rounded-xl bg-white dark:bg-[#263244] border border-slate-200 dark:border-slate-700 space-y-2"
+                  >
+                    {p.logoUrl ? (
+                      <img
+                        src={p.logoUrl}
+                        alt={p.name}
+                        className="h-12 w-auto object-contain mb-2"
+                      />
+                    ) : (
+                      <Building2 className="w-6 h-6 text-[#217B3F] dark:text-[#63A838] mb-2" aria-hidden="true" />
+                    )}
+                    <p className="text-xs font-semibold text-[#217B3F] dark:text-[#63A838]">
+                      {p.category} Partner
+                    </p>
+                    <h3 className="text-base font-bold text-[#164059] dark:text-white">{p.name}</h3>
+                    {p.description ? (
+                      <p className="text-xs text-[#64748B] dark:text-[#CBD5E1]">{p.description}</p>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          <div className="p-8 rounded-2xl bg-white dark:bg-[#1F2937] border border-[#FBD40B]/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <h2 className="text-xl font-bold text-[#164059] dark:text-[#F9FAFB]">
                 Interested in Partnering with Satya Solar Solution?
               </h2>
               <p className="mt-1 text-sm text-[#64748B] dark:text-[#CBD5E1]">
-                Explore our channel partner collaboration program across Uttar Pradesh.
+                Explore our channel, financing, and installation working partner opportunities across Uttar Pradesh.
               </p>
             </div>
             <PrimaryButton to="/become-a-channel-partner">

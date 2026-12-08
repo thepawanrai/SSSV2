@@ -38,9 +38,21 @@ const websiteSettingSchema = new Schema(
       trim: true,
     },
     socialLinks: {
-      facebook: { type: String, default: '', trim: true },
-      instagram: { type: String, default: '', trim: true },
-      youtube: { type: String, default: '', trim: true },
+      facebook: {
+        type: String,
+        default: 'https://www.facebook.com/satyasolarsolution/',
+        trim: true,
+      },
+      instagram: {
+        type: String,
+        default: 'https://www.instagram.com/satyasolarsolution',
+        trim: true,
+      },
+      youtube: {
+        type: String,
+        default: 'https://www.youtube.com/@SatyaSolarSolution',
+        trim: true,
+      },
       googleBusiness: {
         type: String,
         default: 'https://share.google/ZSp5bwl8pA0SdbkY3',

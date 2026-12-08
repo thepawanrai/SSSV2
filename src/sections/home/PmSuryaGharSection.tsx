@@ -10,14 +10,11 @@ export function PmSuryaGharSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section className="py-12 sm:py-16 lg:py-24 overflow-x-clip bg-[#F8FAFC] dark:bg-[#1F2937] border-y border-slate-200/70 dark:border-slate-800">
+    <section className="py-12 sm:py-16 lg:py-24 overflow-x-clip bg-white dark:bg-[#1F2937] border-y border-slate-200/70 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Scheme Overview */}
           <Reveal direction="left" className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-bold tracking-wider uppercase text-[#217B3F] dark:text-[#63A838]">
-              PM Surya Ghar 2.0 · 2027 Solar Initiative
-            </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold leading-[1.15] tracking-tight text-[#164059] dark:text-[#F9FAFB]">
               PM Surya Ghar 2.0 2027 - Bring Solar Home.
             </h2>
@@ -86,7 +83,7 @@ export function PmSuryaGharSection() {
                         className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 ${
                           isOpen
                             ? 'bg-[#FBD40B] text-[#111827]'
-                            : 'bg-slate-100 dark:bg-[#1F2937] text-[#64748B]'
+                            : 'bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] text-[#64748B]'
                         }`}
                       >
                         <ChevronDown

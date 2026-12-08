@@ -174,21 +174,22 @@ export function DigitalVisitingCardPage() {
     {
       id: 'facebook',
       label: 'Facebook',
-      url: settings.socialLinks.facebook?.trim() || '',
+      url:
+        settings.socialLinks.facebook?.trim() || 'https://www.facebook.com/satyasolarsolution/',
       icon: FacebookIcon,
       bgClass: 'bg-[#1877F2] text-white',
     },
     {
       id: 'instagram',
       label: 'Instagram',
-      url: settings.socialLinks.instagram?.trim() || '',
+      url: settings.socialLinks.instagram?.trim() || 'https://www.instagram.com/satyasolarsolution',
       icon: InstagramIcon,
       bgClass: 'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white',
     },
     {
       id: 'youtube',
       label: 'YouTube',
-      url: settings.socialLinks.youtube?.trim() || '',
+      url: settings.socialLinks.youtube?.trim() || 'https://www.youtube.com/@SatyaSolarSolution',
       icon: YouTubeIcon,
       bgClass: 'bg-[#FF0000] text-white',
     },
@@ -210,8 +211,8 @@ export function DigitalVisitingCardPage() {
         canonicalPath="/anand-yadav"
       />
 
-      <section className="py-8 sm:py-12 lg:py-14 bg-gradient-to-b from-[#EAF5EE]/70 via-[#F8FAFC] to-white dark:from-[#0B111C] dark:via-[#111827] dark:to-[#111827]">
-        <div className="max-w-[440px] mx-auto px-4">
+      <section className="min-h-screen flex items-center justify-center py-8 sm:py-12 bg-gradient-to-b from-[#EAF5EE]/70 via-[#F8FAFC] to-white dark:from-[#0B111C] dark:via-[#111827] dark:to-[#111827]">
+        <div className="w-full max-w-[440px] mx-auto px-4">
           {/* Sleek Mobile-First Digital Business Card */}
           <div className="rounded-[34px] overflow-hidden bg-white dark:bg-[#263244] border border-slate-200/90 dark:border-slate-700 shadow-2xl shadow-[#102F42]/12">
             {/* Curved Wave Header Banner */}
@@ -265,7 +266,7 @@ export function DigitalVisitingCardPage() {
                   <img
                     src={GENERATED_ASSETS.founderPortrait}
                     alt={`${BRAND_CONFIG.founder.name} - Founder, CMD & CEO`}
-                    className="w-full h-full rounded-full object-cover object-top bg-slate-100"
+                    className="w-full h-full rounded-full object-cover object-top bg-white"
                   />
                 </div>
 
@@ -293,7 +294,7 @@ export function DigitalVisitingCardPage() {
                 <a
                   href={getPhoneHref()}
                   onClick={() => trackConversionEvent('phone_click', { location: 'digital_card' })}
-                  className="flex items-center gap-3 px-3 py-2 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 hover:border-[#217B3F]/50 transition-colors group"
+                  className="flex items-center gap-3 px-3 py-2 rounded-2xl bg-white dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 hover:border-[#217B3F]/50 transition-colors group"
                 >
                   <span className="w-9 h-9 rounded-full bg-[#164059] text-white flex items-center justify-center shrink-0 group-hover:bg-[#217B3F] transition-colors">
                     <Phone className="w-4 h-4" aria-hidden="true" />
@@ -305,7 +306,7 @@ export function DigitalVisitingCardPage() {
 
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="flex items-center gap-3 px-3 py-2 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 hover:border-[#217B3F]/50 transition-colors group"
+                  className="flex items-center gap-3 px-3 py-2 rounded-2xl bg-white dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 hover:border-[#217B3F]/50 transition-colors group"
                 >
                   <span className="w-9 h-9 rounded-full bg-[#164059] text-white flex items-center justify-center shrink-0 group-hover:bg-[#217B3F] transition-colors">
                     <Mail className="w-4 h-4" aria-hidden="true" />
@@ -317,7 +318,7 @@ export function DigitalVisitingCardPage() {
 
                 <Link
                   to="/"
-                  className="flex items-center gap-3 px-3 py-2 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 hover:border-[#217B3F]/50 transition-colors group"
+                  className="flex items-center gap-3 px-3 py-2 rounded-2xl bg-white dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 hover:border-[#217B3F]/50 transition-colors group"
                 >
                   <span className="w-9 h-9 rounded-full bg-[#164059] text-white flex items-center justify-center shrink-0 group-hover:bg-[#217B3F] transition-colors">
                     <Globe className="w-4 h-4" aria-hidden="true" />
@@ -331,7 +332,7 @@ export function DigitalVisitingCardPage() {
                   href={`https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 px-3 py-2 rounded-2xl bg-[#F8FAFC] dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 hover:border-[#217B3F]/50 transition-colors group"
+                  className="flex items-center gap-3 px-3 py-2 rounded-2xl bg-white dark:bg-[#1F2937] border border-slate-200/80 dark:border-slate-700 hover:border-[#217B3F]/50 transition-colors group"
                 >
                   <span className="w-9 h-9 rounded-full bg-[#164059] text-white flex items-center justify-center shrink-0 group-hover:bg-[#217B3F] transition-colors">
                     <MapPin className="w-4 h-4" aria-hidden="true" />
@@ -396,7 +397,7 @@ export function DigitalVisitingCardPage() {
                       className="w-36 h-36 sm:w-40 sm:h-40 block"
                     />
                   ) : (
-                    <div className="w-36 h-36 sm:w-40 sm:h-40 rounded-xl bg-slate-100 animate-pulse" />
+                    <div className="w-36 h-36 sm:w-40 sm:h-40 rounded-xl bg-white border border-slate-200 animate-pulse" />
                   )}
                   {/* Centered Brand Crest Overlay (Safe with ErrorCorrectionLevel H) */}
                   <div

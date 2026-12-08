@@ -33,14 +33,13 @@ export function FaqSection() {
   return (
     <section
       id="faqs"
-      className="py-12 sm:py-16 lg:py-24 overflow-x-clip bg-[#F8FAFC] dark:bg-[#1F2937] border-t border-slate-200/70 dark:border-slate-800"
+      className="py-12 sm:py-16 lg:py-24 overflow-x-clip bg-white dark:bg-[#1F2937] border-t border-slate-200/70 dark:border-slate-800"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Heading & Direct Support Card */}
           <Reveal direction="left" className="lg:col-span-5 space-y-6">
             <SectionHeading
-              kicker="FAQs · Quick Answers"
               title="Frequently Asked Questions"
               subtitle="Everything homeowners, businesses, and institutions in Lucknow ask before switching to solar energy."
             />
@@ -99,7 +98,7 @@ export function FaqSection() {
                         className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 ${
                           isOpen
                             ? 'bg-[#FBD40B] text-[#111827]'
-                            : 'bg-slate-100 dark:bg-[#1F2937] text-[#64748B]'
+                            : 'bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] text-[#64748B]'
                         }`}
                       >
                         <ChevronDown

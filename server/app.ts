@@ -10,6 +10,7 @@ import publicIntakeRoutes from './routes/v1/publicIntakeRoutes.ts';
 import publicContentRoutes from './routes/v1/publicContentRoutes.ts';
 import adminAuthRoutes from './routes/v1/adminAuthRoutes.ts';
 import adminDashboardRoutes from './routes/v1/adminDashboardRoutes.ts';
+import googleSheetsRoutes from './routes/v1/googleSheetsRoutes.ts';
 import { apiNotFoundHandler, globalErrorHandler } from './middleware/errorHandler.ts';
 import {
   generalApiLimiter,
@@ -164,6 +165,7 @@ export function createApp() {
   app.use('/api/v1', publicContentRoutes);
   app.use('/api/v1/admin/auth', adminAuthRoutes);
   app.use('/api/v1/admin', adminDashboardRoutes);
+  app.use('/api/v1/integrations/google-sheets', googleSheetsRoutes);
 
   // Explicit 404 for unknown API paths BEFORE SPA fallback
   app.use('/api', apiNotFoundHandler);

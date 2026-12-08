@@ -334,7 +334,7 @@ export function SolarInstallationCalculatorPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1F2937]">
+                  <div className="p-4 rounded-xl bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937]">
                     <p className="text-xs text-[#64748B] dark:text-[#CBD5E1]">
                       Recommended Capacity
                     </p>
@@ -350,7 +350,7 @@ export function SolarInstallationCalculatorPage() {
                       {results.estimatedAnnualGenerationKwh.toLocaleString()} kWh
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1F2937]">
+                  <div className="p-4 rounded-xl bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937]">
                     <p className="text-xs text-[#64748B] dark:text-[#CBD5E1]">
                       Est. Monthly Generation
                     </p>
@@ -358,7 +358,7 @@ export function SolarInstallationCalculatorPage() {
                       {results.estimatedMonthlyGenerationKwh.toLocaleString()} kWh
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1F2937]">
+                  <div className="p-4 rounded-xl bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937]">
                     <p className="text-xs text-[#64748B] dark:text-[#CBD5E1]">
                       Est. Monthly / Annual Savings
                     </p>
@@ -679,13 +679,13 @@ export function SolarEnergyCalculatorPage() {
                 </h2>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1F2937]">
+                  <div className="p-4 rounded-xl bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937]">
                     <p className="text-xs text-[#64748B] dark:text-[#CBD5E1]">Daily Output</p>
                     <p className="mt-1 font-mono-tabular text-lg font-extrabold text-[#164059] dark:text-[#FBD40B]">
                       {results.dailyGenerationKwh} kWh
                     </p>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1F2937]">
+                  <div className="p-4 rounded-xl bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937]">
                     <p className="text-xs text-[#64748B] dark:text-[#CBD5E1]">Monthly Output</p>
                     <p className="mt-1 font-mono-tabular text-lg font-extrabold text-[#164059] dark:text-[#FBD40B]">
                       {results.monthlyGenerationKwh.toLocaleString()} kWh

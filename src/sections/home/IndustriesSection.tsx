@@ -11,7 +11,6 @@ export function IndustriesSection() {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <SectionHeading
-              kicker="Sector Coverage"
               title="Industries We Serve"
               subtitle="Dedicated solar system planning tailored to operational hours, roof structures, and tariff structures across seven key sectors."
             />
@@ -41,7 +40,7 @@ export function IndustriesSection() {
                     <span className="font-mono-tabular text-xs font-bold text-[#217B3F] dark:text-[#63A838] group-hover:text-[#FDE45C] transition-colors">
                       0{idx + 1}
                     </span>
-                    <span className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#1F2937] group-hover:bg-[#FBD40B] text-[#164059] flex items-center justify-center transition-colors duration-300">
+                    <span className="w-8 h-8 rounded-full bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] group-hover:bg-[#FBD40B] group-hover:border-[#FBD40B] text-[#164059] flex items-center justify-center transition-colors duration-300">
                       <ArrowUpRight
                         className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45"
                         aria-hidden="true"

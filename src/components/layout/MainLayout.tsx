@@ -14,17 +14,18 @@ import { useConsultation } from '../../contexts/ConsultationContext';
 export function MainLayout({ children }: { children?: React.ReactNode }) {
   const { isOpen, defaultSegment, closeConsultation } = useConsultation();
   const { pathname } = useLocation();
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   const isDigitalCardPage =
-    pathname === '/anand-yadav' || pathname === '/about/anand-yadav';
+    normalizedPath === '/anand-yadav' || normalizedPath === '/about/anand-yadav';
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-clip bg-white dark:bg-[#111827] text-[#164059] dark:text-[#F9FAFB]">
       {!isDigitalCardPage ? <Preloader /> : null}
-      <Header />
+      {!isDigitalCardPage ? <Header /> : null}
       <main className="flex-1 min-w-0">{children ?? <Outlet />}</main>
-      <Footer />
       {!isDigitalCardPage ? (
         <>
+          <Footer />
           <FloatingActions />
           <SocialProofToast />
           <ExitIntentPopup />

@@ -60,13 +60,13 @@ export function ContactPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 sm:inline-flex gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#1F2937] w-full sm:w-fit">
+                <div className="grid grid-cols-2 sm:inline-flex gap-1 p-1 rounded-lg bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] w-full sm:w-fit">
                   <button
                     type="button"
                     onClick={() => setFormMode('contact')}
                     className={`px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
                       formMode === 'contact'
-                        ? 'bg-white dark:bg-[#263244] text-[#164059] dark:text-[#FBD40B] shadow-xs'
+                        ? 'bg-[#102F42] text-white dark:bg-[#FBD40B] dark:text-[#102F42] shadow-xs'
                         : 'text-[#64748B] dark:text-[#CBD5E1]'
                     }`}
                   >
@@ -77,7 +77,7 @@ export function ContactPage() {
                     onClick={() => setFormMode('site_visit')}
                     className={`px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
                       formMode === 'site_visit'
-                        ? 'bg-white dark:bg-[#263244] text-[#164059] dark:text-[#FBD40B] shadow-xs'
+                        ? 'bg-[#102F42] text-white dark:bg-[#FBD40B] dark:text-[#102F42] shadow-xs'
                         : 'text-[#64748B] dark:text-[#CBD5E1]'
                     }`}
                   >
@@ -201,7 +201,7 @@ export function ContactPage() {
                   referrerPolicy="no-referrer-when-downgrade"
                 />
 
-                <div className="px-4 sm:px-6 py-4 bg-slate-50/80 dark:bg-[#1F2937]/80 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="px-4 sm:px-6 py-4 bg-white dark:bg-[#1F2937]/80 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
                     <span
                       className="w-9 h-9 rounded-lg bg-white dark:bg-[#263244] border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 shadow-xs"

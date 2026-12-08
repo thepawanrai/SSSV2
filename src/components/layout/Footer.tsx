@@ -12,15 +12,8 @@ export function Footer() {
   const { settings, getPhoneHref, getWhatsappHref } = useSiteSettings();
   const contactEmail = settings.contactEmail || BRAND_CONFIG.contact.email;
 
-  const configuredSocials = [
-    { label: 'Facebook', url: settings.socialLinks.facebook },
-    { label: 'Instagram', url: settings.socialLinks.instagram },
-    { label: 'YouTube', url: settings.socialLinks.youtube },
-    { label: 'LinkedIn', url: settings.socialLinks.linkedin },
-  ].filter((s) => Boolean(s.url && s.url.trim()));
-
   return (
-    <footer className="bg-[#102F42] dark:bg-[#0B111C] text-slate-200 border-t border-[#164059]">
+    <footer className="bg-[#102F42] dark:bg-[#0B111C] text-white border-t border-[#164059]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.55fr_0.95fr_1fr_1.05fr_1.55fr] gap-8 xl:gap-10">
           {/* Left: Logo & Mini About */}
@@ -30,20 +23,20 @@ export function Footer() {
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#FDE45C]">
                 About {settings.brandName}
               </h3>
-              <p className="text-sm leading-relaxed text-slate-300">
+              <p className="text-sm leading-relaxed text-white">
                 {settings.footerDescription}
               </p>
             </div>
             <SocialLinksRow variant="footer" />
           </div>
 
-          {/* Quick Links */}
+          {/* Support & Legal */}
           <div>
-            <h3 className="text-sm font-bold text-white mb-4">Quick Links</h3>
+            <h3 className="text-sm font-bold text-white mb-4">Support &amp; Legal</h3>
             <ul className="space-y-2.5 text-sm">
-              {FOOTER_LINKS.quickLinks.map((link) => (
+              {FOOTER_LINKS.companyAndSupport.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-slate-300 hover:text-[#FDE45C] transition-colors">
+                  <Link to={link.to} className="text-white hover:text-[#FDE45C] transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -57,7 +50,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               {FOOTER_LINKS.solutions.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-slate-300 hover:text-[#FDE45C] transition-colors">
+                  <Link to={link.to} className="text-white hover:text-[#FDE45C] transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -65,14 +58,22 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Support & Legal */}
+          {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-bold text-white mb-4">Support & Legal</h3>
+            <h3 className="text-sm font-bold text-white mb-4">Quick Links</h3>
             <ul className="space-y-2.5 text-sm">
-              {FOOTER_LINKS.companyAndSupport.map((link) => (
+              {FOOTER_LINKS.quickLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-slate-300 hover:text-[#FDE45C] transition-colors">
-                    {link.label}
+                  <Link
+                    to={link.to}
+                    className="inline-flex items-center gap-2 text-white hover:text-[#FDE45C] transition-colors"
+                  >
+                    <span>{link.label}</span>
+                    {link.to === '/careers' ? (
+                      <span className="px-1.5 py-0.5 rounded-sm bg-[#FBD40B] text-[#102F42] text-[10px] font-extrabold uppercase tracking-wider leading-none animate-hiring-blink">
+                        Hiring
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               ))}
@@ -82,7 +83,7 @@ export function Footer() {
           {/* Right: Contact Details (Address, Call, WhatsApp) */}
           <div>
             <h3 className="text-sm font-bold text-white mb-4">Contact Details</h3>
-            <div className="space-y-3.5 text-sm text-slate-300">
+            <div className="space-y-3.5 text-sm text-white">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#FBD40B] shrink-0 mt-1" aria-hidden="true" />
                 <address className="not-italic leading-relaxed">{settings.officeAddress}</address>
@@ -123,23 +124,12 @@ export function Footer() {
         </div>
 
         {/* Social & Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-400 text-center sm:text-left">
+        <div className="mt-12 pt-8 border-t border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-white text-center sm:text-left">
           <p className="w-full sm:w-auto text-center sm:text-left">
             © {BRAND_CONFIG.copyrightYear} {settings.brandName}. All rights reserved.
           </p>
           <div className="w-full sm:w-auto flex flex-wrap items-center justify-center sm:justify-end gap-4 text-center sm:text-right">
-            {configuredSocials.map((social) => (
-              <a
-                key={social.label}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-300 hover:text-[#FDE45C] transition-colors"
-              >
-                {social.label}
-              </a>
-            ))}
-            <p className="text-slate-300 text-center sm:text-right">
+            <p className="text-white text-center sm:text-right">
               Developed by{' '}
               <a
                 href="https://www.pracharprasar.co"

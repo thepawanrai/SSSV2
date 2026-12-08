@@ -9,15 +9,12 @@ export function WhyChooseSection() {
   const { openConsultation } = useConsultation();
 
   return (
-    <section className="py-12 sm:py-16 lg:py-24 overflow-x-clip bg-[#F8FAFC] dark:bg-[#1F2937] border-y border-slate-200/70 dark:border-slate-800">
+    <section className="py-12 sm:py-16 lg:py-24 overflow-x-clip bg-white dark:bg-[#1F2937] border-y border-slate-200/70 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Sticky Editorial Intro & Grounded Count-Up Indicators */}
           <Reveal direction="left" className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <div>
-              <p className="text-xs font-bold tracking-wider uppercase text-[#217B3F] dark:text-[#63A838] mb-3">
-                Engineering & Service Discipline
-              </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold leading-[1.14] tracking-tight text-[#164059] dark:text-[#F9FAFB]">
                 Why Choose Satya Solar Solution
               </h2>

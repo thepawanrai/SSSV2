@@ -3,11 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Info, Share2 } from 'lucide-react';
 import { BLOG_ARTICLES, type BlogArticle } from '../data/siteContent';
 import { useConsultation } from '../contexts/ConsultationContext';
+import { useSiteSettings } from '../contexts/SiteSettingsContext';
 import { SeoMeta } from '../components/seo/SeoMeta';
 import { PageBanner } from '../components/layout/PageBanner';
 import { BlogCard } from '../components/ui/Cards';
 import { PrimaryButton } from '../components/ui/Button';
 import { SmartImage } from '../components/ui/SmartImage';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 
 interface RemoteBlog {
   slug: string;
@@ -103,7 +105,7 @@ export function BlogListingPage() {
       <section className="py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-1.5 p-1 bg-slate-100 dark:bg-[#1F2937] rounded-xl w-full sm:w-fit max-w-full">
+            <div className="flex flex-wrap gap-1.5 p-1 bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] rounded-xl w-full sm:w-fit max-w-full">
               {categories.map((cat) => (
                 <button
                   key={cat}
@@ -111,7 +113,7 @@ export function BlogListingPage() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                     selectedCategory === cat
-                      ? 'bg-white dark:bg-[#263244] text-[#164059] dark:text-[#FBD40B]'
+                      ? 'bg-[#102F42] text-white dark:bg-[#FBD40B] dark:text-[#102F42] shadow-xs'
                       : 'text-[#64748B] dark:text-[#CBD5E1]'
                   }`}
                 >
@@ -160,6 +162,8 @@ export function BlogListingPage() {
 export function BlogArticlePage() {
   const { slug } = useParams<{ slug: string }>();
   const { openConsultation } = useConsultation();
+  const { settings } = useSiteSettings();
+  const [igCopied, setIgCopied] = useState(false);
   const fallback = BLOG_ARTICLES.find((a) => a.slug === slug) ?? BLOG_ARTICLES[0];
   const [article, setArticle] = useState<BlogArticle>(fallback);
   const [related, setRelated] = useState<BlogArticle[]>(
@@ -213,7 +217,7 @@ export function BlogArticlePage() {
           </div>
 
           {article.disclaimer ? (
-            <div className="p-5 rounded-xl bg-slate-50/70 dark:bg-[#1F2937] border border-[#FBD40B]/60 flex items-start gap-3">
+            <div className="p-5 rounded-xl bg-white dark:bg-[#1F2937] border border-[#FBD40B]/60 flex items-start gap-3">
               <Info className="w-5 h-5 text-[#E5BE00] dark:text-[#FDE45C] shrink-0 mt-0.5" aria-hidden="true" />
               <p className="text-sm text-[#164059] dark:text-[#CBD5E1]">{article.disclaimer}</p>
             </div>
@@ -242,17 +246,51 @@ export function BlogArticlePage() {
               href={`https://wa.me/?text=${encodeURIComponent(`${article.title} ${shareUrl}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-[#EAF5EE] dark:bg-[#1F2937] text-[#217B3F] dark:text-[#63A838] font-semibold"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EAF5EE] dark:bg-[#1F2937] text-[#217B3F] dark:text-[#63A838] font-semibold hover:opacity-90 transition-opacity"
             >
-              WhatsApp
+              <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+              <span>WhatsApp</span>
             </a>
             <a
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+              href={settings.socialLinks.instagram?.trim() || 'https://www.instagram.com/satyasolarsolution'}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#1F2937] text-[#164059] dark:text-slate-200 font-semibold"
+              onClick={() => {
+                if (typeof navigator !== 'undefined' && navigator.clipboard && shareUrl) {
+                  navigator.clipboard.writeText(shareUrl).then(() => {
+                    setIgCopied(true);
+                    setTimeout(() => setIgCopied(false), 3000);
+                  }).catch(() => {});
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] text-[#164059] dark:text-slate-200 font-semibold hover:border-[#217B3F] dark:hover:border-[#FBD40B] transition-colors"
             >
-              LinkedIn
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-3.5 h-3.5 shrink-0"
+                aria-hidden="true"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+              <span>{igCopied ? 'Link Copied for Instagram' : 'Instagram'}</span>
+            </a>
+            <a
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] text-[#164059] dark:text-slate-200 font-semibold hover:border-[#217B3F] dark:hover:border-[#FBD40B] transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 shrink-0" aria-hidden="true">
+                <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.5-1.5h1.7V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2Z" />
+              </svg>
+              <span>Facebook</span>
             </a>
           </div>
 

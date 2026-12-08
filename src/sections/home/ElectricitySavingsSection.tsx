@@ -38,24 +38,10 @@ export function ElectricitySavingsSection() {
                 />
               </div>
             </div>
-
-            {/* Grounded Lucknow Readiness Card */}
-            <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-3 sm:left-5 rounded-2xl bg-[#FBD40B] text-[#111827] px-5 py-4 shadow-lg w-full sm:w-auto sm:max-w-[240px]">
-              <p className="font-display text-lg font-extrabold leading-tight">
-                Lucknow Solar EPC
-              </p>
-              <p className="text-xs font-semibold mt-1 text-[#111827]/85">
-                Customized engineering from site inspection to grid synchronization
-              </p>
-            </div>
           </div>
 
           {/* Right: Editorial Copy & Solar Savings Calculator Trigger */}
           <Reveal direction="right" className="lg:col-span-6">
-            <p className="text-xs font-bold tracking-wider uppercase text-[#217B3F] dark:text-[#63A838] mb-3">
-              Energy Independence & Cost Control
-            </p>
-
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold leading-[1.14] tracking-tight text-[#164059] dark:text-[#F9FAFB]">
               Reduce Your Electricity Bill to ₹0.
             </h2>

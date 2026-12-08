@@ -23,6 +23,7 @@ import {
   IndustryDetailPage,
 } from './pages/IndustriesPage';
 import { PmSuryaGharPage } from './pages/PmSuryaGharPage';
+import { FinancePage } from './pages/FinancePage';
 import {
   GalleryPage,
   PartnersPage,
@@ -113,8 +114,10 @@ export default function App() {
                   <Route path="/industries/all" element={<Navigate to="/industries" replace />} />
                   <Route path="/industries/:slug" element={<IndustryDetailPage />} />
 
-                  {/* Schemes, Portfolio, Partners, Blog, Contact */}
+                  {/* Schemes, Finance, Portfolio, Partners, Blog, Contact */}
                   <Route path="/pm-surya-ghar-yojana" element={<PmSuryaGharPage />} />
+                  <Route path="/finance" element={<FinancePage />} />
+                  <Route path="/solar-finance" element={<Navigate to="/finance" replace />} />
                   <Route path="/portfolio" element={<PortfolioListingPage />} />
                   <Route path="/portfolio/:id" element={<PortfolioDetailPage />} />
                   <Route path="/partners" element={<PartnersPage />} />

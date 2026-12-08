@@ -8,7 +8,6 @@ export function InstallationProcessSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            kicker="5-Step Delivery Workflow"
             title="Our Solar Installation Process"
             subtitle="A predictable, documented journey from your first enquiry to long-term after-sales support."
             align="center"

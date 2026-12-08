@@ -59,19 +59,20 @@ export function SocialLinksRow({
     {
       id: 'facebook',
       label: 'Facebook',
-      url: settings.socialLinks.facebook?.trim() || '',
+      url:
+        settings.socialLinks.facebook?.trim() || 'https://www.facebook.com/satyasolarsolution/',
       icon: FacebookIcon,
     },
     {
       id: 'instagram',
       label: 'Instagram',
-      url: settings.socialLinks.instagram?.trim() || '',
+      url: settings.socialLinks.instagram?.trim() || 'https://www.instagram.com/satyasolarsolution',
       icon: InstagramIcon,
     },
     {
       id: 'youtube',
       label: 'YouTube',
-      url: settings.socialLinks.youtube?.trim() || '',
+      url: settings.socialLinks.youtube?.trim() || 'https://www.youtube.com/@SatyaSolarSolution',
       icon: YouTubeIcon,
     },
     {

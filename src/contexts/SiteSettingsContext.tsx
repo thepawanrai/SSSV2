@@ -20,9 +20,9 @@ const DEFAULT_SETTINGS: PublicWebsiteSettings = {
     'Your Trusted Partner for Smarter Solar & Energy Solutions. Serving residential, commercial, industrial, agricultural, and government solar energy projects across Lucknow, Uttar Pradesh, India.',
   googleMapsEmbedQuery: 'Satya Solar Solution, SF 003, Parsvnath Plaza, Vibhuti Khand, Lucknow 206010',
   socialLinks: {
-    facebook: '',
-    instagram: '',
-    youtube: '',
+    facebook: 'https://www.facebook.com/satyasolarsolution/',
+    instagram: 'https://www.instagram.com/satyasolarsolution',
+    youtube: 'https://www.youtube.com/@SatyaSolarSolution',
     googleBusiness: 'https://share.google/ZSp5bwl8pA0SdbkY3',
     linkedin: '',
   },
@@ -71,7 +71,15 @@ export function SiteSettingsProvider({ children }: { children: React.ReactNode }
         const merged: PublicWebsiteSettings = {
           ...DEFAULT_SETTINGS,
           ...data.settings,
-          socialLinks: { ...DEFAULT_SETTINGS.socialLinks, ...(data.settings.socialLinks || {}) },
+          socialLinks: {
+            facebook: data.settings.socialLinks?.facebook?.trim() || DEFAULT_SETTINGS.socialLinks.facebook,
+            instagram: data.settings.socialLinks?.instagram?.trim() || DEFAULT_SETTINGS.socialLinks.instagram,
+            youtube: data.settings.socialLinks?.youtube?.trim() || DEFAULT_SETTINGS.socialLinks.youtube,
+            googleBusiness:
+              data.settings.socialLinks?.googleBusiness?.trim() ||
+              DEFAULT_SETTINGS.socialLinks.googleBusiness,
+            linkedin: data.settings.socialLinks?.linkedin?.trim() || DEFAULT_SETTINGS.socialLinks.linkedin,
+          },
           analytics: { ...DEFAULT_SETTINGS.analytics, ...(data.settings.analytics || {}) },
           exitIntentPopup: {
             ...DEFAULT_SETTINGS.exitIntentPopup,

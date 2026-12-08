@@ -54,7 +54,7 @@ interface ServiceCardProps {
 }
 
 export function ServiceCard({
-  number,
+  number: _number,
   title,
   summary,
   deliverables,
@@ -71,9 +71,6 @@ export function ServiceCard({
         />
       </div>
       <div className="p-6 sm:p-7 flex flex-col flex-1">
-        <p className="text-xs font-bold text-[#217B3F] dark:text-[#63A838] mb-2 font-mono-tabular">
-          {number}. Service Capability
-        </p>
         <h3 className="text-xl font-bold text-[#164059] dark:text-[#F9FAFB] mb-2.5">{title}</h3>
         <p className="text-sm leading-relaxed text-[#64748B] dark:text-[#CBD5E1] mb-4">{summary}</p>
         <ul className="space-y-2 mb-6 flex-1">
@@ -91,7 +88,7 @@ export function ServiceCard({
           className="inline-flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-700/70 text-sm font-bold text-[#164059] dark:text-[#FBD40B]"
         >
           <span>Request Consultation</span>
-          <span className="w-9 h-9 rounded-full bg-slate-100 dark:bg-[#1F2937] group-hover:bg-[#FBD40B] text-[#164059] flex items-center justify-center transition-all duration-300">
+          <span className="w-9 h-9 rounded-full bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] group-hover:bg-[#FBD40B] group-hover:border-[#FBD40B] text-[#164059] flex items-center justify-center transition-all duration-300">
             <ArrowUpRight
               className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45"
               aria-hidden="true"
@@ -132,7 +129,7 @@ export function IndustryCard({ name, summary, image, to }: IndustryCardProps) {
         </p>
         <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-700/60">
           <span className="text-sm font-bold text-[#164059] dark:text-[#FBD40B]">Explore Sector</span>
-          <span className="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#1F2937] group-hover:bg-[#FBD40B] text-[#164059] flex items-center justify-center transition-colors duration-300">
+          <span className="w-8 h-8 rounded-full bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] group-hover:bg-[#FBD40B] group-hover:border-[#FBD40B] text-[#164059] flex items-center justify-center transition-colors duration-300">
             <ArrowUpRight
               className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45"
               aria-hidden="true"
@@ -234,7 +231,7 @@ export function BlogCard({
 }: BlogCardProps) {
   return (
     <article className="group bg-white dark:bg-[#263244] border border-slate-200/80 dark:border-slate-700/70 rounded-[26px] overflow-hidden flex flex-col transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#217B3F]/40 hover:shadow-lg hover:shadow-slate-900/5">
-      <div className="solor-image-shine aspect-[4/3] w-full bg-slate-50 dark:bg-[#1F2937]">
+      <div className="solor-image-shine aspect-[4/3] w-full bg-white dark:bg-[#1F2937]">
         <SmartImage
           src={image}
           alt={title}
@@ -268,7 +265,7 @@ export function BlogCard({
             className="inline-flex items-center gap-1.5 text-sm font-bold text-[#164059] dark:text-[#FBD40B] whitespace-nowrap shrink-0"
           >
             <span>Read</span>
-            <span className="w-7 h-7 rounded-full bg-slate-100 dark:bg-[#1F2937] group-hover:bg-[#FBD40B] text-[#164059] flex items-center justify-center transition-colors duration-300">
+            <span className="w-7 h-7 rounded-full bg-white border border-slate-200 dark:border-slate-700 dark:bg-[#1F2937] group-hover:bg-[#FBD40B] group-hover:border-[#FBD40B] text-[#164059] flex items-center justify-center transition-colors duration-300">
               <ArrowUpRight
                 className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-45"
                 aria-hidden="true"
